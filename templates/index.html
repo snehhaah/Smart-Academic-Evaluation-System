@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Academic Evaluation System</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+</head>
+
+<body class="bg-light">
+
+<div class="container py-5">
+
+    <h1 class="text-center mb-4">Smart Academic Evaluation System</h1>
+
+    <!-- STEP 1 -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h4> Upload Student Projects</h4>
+
+            <form id="projectForm" enctype="multipart/form-data">
+                <input class="form-control mb-2" type="file" name="files" multiple required>
+                <button type="submit" class="btn btn-primary">Upload Projects</button>
+            </form>
+
+            <p id="projectStatus" class="mt-2 text-success"></p>
+        </div>
+    </div>
+
+    <!-- Uploaded files -->
+    {% if files %}
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h5> Existing Projects</h5>
+            <ul class="list-group">
+                {% for file in files %}
+                <li class="list-group-item">{{ file }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- STEP 2 -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h4> Upload Rubric</h4>
+
+            <form id="rubricForm" enctype="multipart/form-data">
+                <input class="form-control mb-2" type="file" name="file" required>
+                <button type="submit" class="btn btn-warning">Upload Rubric</button>
+            </form>
+
+            <p id="rubricStatus" class="mt-2 text-success">
+                {% if rubric_uploaded %}{% endif %}
+            </p>
+        </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="card shadow-sm text-center">
+        <div class="card-body">
+            <h4> Evaluate All Projects</h4>
+            <a href="/evaluate" class="btn btn-success btn-lg mt-2">
+                Evaluate
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<!-- ✅ JavaScript (AJAX uploads) -->
+<script>
+document.getElementById("projectForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+    const res = await fetch("/upload_project", {
+        method: "POST",
+        body: formData
+    });
+
+    if (res.ok) {
+        document.getElementById("projectStatus").innerText = "✅ Projects uploaded successfully";
+    }
+});
+
+document.getElementById("rubricForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+    const res = await fetch("/upload_rubric", {
+        method: "POST",
+        body: formData
+    });
+
+    if (res.ok) {
+        document.getElementById("rubricStatus").innerText = "✔ Rubric uploaded";
+    }
+});
+</script>
+
+</body>
+</html>

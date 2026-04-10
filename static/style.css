@@ -1,0 +1,140 @@
+/* ---------- Global Reset ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Body ---------- */
+body {
+  margin-top: 60px;
+  border-top: 10px solid #464646;
+  font-family: "Segoe UI", sans-serif;
+  background-color: #f5f7fa; /* clean light background */
+  color: #1f2937;
+}
+
+/* ---------- Headings ---------- */
+h1 {
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #1f2937;
+}
+
+h2, h3 {
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #111827;
+}
+
+/* ---------- Container ---------- */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background-color: #ffffff; /* IMPORTANT: removes yellow */
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Card Body ---------- */
+.card-body {
+  background: transparent;
+  padding: 0;
+}
+
+/* ---------- File Upload ---------- */
+input[type="file"] {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #ffffff;
+}
+
+/* ---------- Buttons ---------- */
+button,
+.btn {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:hover,
+.btn:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* ---------- Lists (Existing Projects) ---------- */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+ul li {
+  padding: 12px 15px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 15px;
+}
+
+ul li:last-child {
+  border-bottom: none;
+}
+
+/* ---------- Tables (Evaluation Results) ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+table th,
+table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+table th {
+  background-color: #f3f4f6;
+  font-weight: 700;
+}
+
+/* ---------- Total Badge ---------- */
+.total-score {
+  display: inline-block;
+  background-color: #16a34a;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+/* ---------- Back Button ---------- */
+.back-btn {
+  float: right;
+  background-color: #e5e7eb;
+  color: #111827;
+}
+
+.back-btn:hover {
+  background-color: #d1d5db;
+}
